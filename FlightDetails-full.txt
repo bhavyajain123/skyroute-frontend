@@ -1,0 +1,91 @@
+﻿import { useParams, Link, useNavigate } from 'react-router-dom';
+import { Plane, Clock3, Luggage, ShieldCheck, ArrowLeft } from 'lucide-react';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import BookingSummary from '../components/BookingSummary';
+import { flights } from '../data';
+import './Details.css';
+export default function FlightDetails() {
+  const { id } = useParams();
+  const f = flights.find((x) => x.id === id) || flights[0];
+  const nav = useNavigate();
+  return (
+    <>
+      <Navbar />
+      <main className="page">
+        <Link to="/search" className="back">
+          â† Back to results
+        </Link>
+        <div className="page-heading">
+          <div>
+            <div className="eyebrow">FLIGHT OVERVIEW</div>
+            <h1>
+              Your journey, <span>at a glance.</span>
+            </h1>
+            <p>Review your flight details before moving ahead.</p>
+          </div>
+          <span className="status">Available</span>
+        </div>
+        <div className="detail-layout">
+          <div>
+            <section className="panel">
+              <div className="airline-name">
+                <i>{f.airline[0]}</i>
+                <span>
+                  <b>{f.airline}</b>
+                  <small>{f.code} Â· Economy</small>
+                </span>
+              </div>
+              <div className="big-route">
+                <div>
+                  <small>{f.from.city}</small>
+                  <b>{f.depart}</b>
+                  <strong>{f.from.code}</strong>
+                  <small>Terminal 3</small>
+                </div>
+                <div className="duration">
+                  <span>{f.duration}</span>
+                  <Plane />
+                  <small>{f.stops}</small>
+                </div>
+                <div>
+                  <small>{f.to.city}</small>
+                  <b>{f.arrive}</b>
+                  <strong>{f.to.code}</strong>
+                  <small>Terminal 2</small>
+                </div>
+              </div>
+            </section>
+            <section className="panel">
+              <h3>What's included</h3>
+              <div className="included">
+                <span>
+                  <Luggage /> Cabin baggage
+                </span>
+                <span>
+                  <Clock3 /> {f.duration} travel time
+                </span>
+                <span>
+                  <ShieldCheck /> Booking support
+                </span>
+              </div>
+            </section>
+          </div>
+          <div>
+            <BookingSummary flight={f} />
+            <button
+              className="button full"
+              onClick={() => {
+                localStorage.setItem('skyroute-selected-flight', f.id);
+                nav('/passengers');
+              }}
+            >
+              Continue to passenger details
+            </button>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

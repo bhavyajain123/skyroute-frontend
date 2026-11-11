@@ -313,8 +313,26 @@ export default function SearchResults() {
         );
         break;
 
-      default:
-        break;
+      case 'recommended': {
+  const maxPrice = Math.max(...result.map((f) => f.price), 1);
+  const maxDuration = Math.max(
+    ...result.map((f) => getMinutes(f.duration)),
+    1
+  );
+
+  const getScore = (flight: Flight) => {
+    const priceScore = flight.price / maxPrice;
+    const durationScore = getMinutes(flight.duration) / maxDuration;
+
+    return priceScore * 0.7 + durationScore * 0.3;
+  };
+
+  result.sort((a, b) => getScore(a) - getScore(b));
+  break;
+}
+
+default:
+  break;
     }
 
     return result;
@@ -334,6 +352,13 @@ export default function SearchResults() {
     freeSeatSelection,
     mealIncluded,
   ]);
+  const cheapestFlightId = useMemo(() => {
+  if (!list.length) return null;
+
+  return list.reduce((cheapest, current) =>
+    current.price < cheapest.price ? current : cheapest
+  ).id;
+}, [list]);
 
   return (
     <>
@@ -388,14 +413,47 @@ export default function SearchResults() {
               <p className="result-count">{error}</p>
             ) : (
               <>
-                <p className="result-count">
-                  <b>{list.length} flights</b> found for your journey
-                </p>
+<div className="flight-results-toolbar">
+  <div className="flight-results-info">
+    <b>{list.length} flights</b>
+    <span> found for your journey</span>
+  </div>
+
+  <div className="smart-sort-bar">
+    <button
+      type="button"
+      className={sort === 'recommended' ? 'active' : ''}
+      onClick={() => setSort('recommended')}
+    >
+      <span>✦</span> Recommended
+    </button>
+
+    <button
+      type="button"
+      className={sort === 'price-low' ? 'active' : ''}
+      onClick={() => setSort('price-low')}
+    >
+      ₹ Cheapest
+    </button>
+
+    <button
+      type="button"
+      className={sort === 'duration' ? 'active' : ''}
+      onClick={() => setSort('duration')}
+    >
+      ◷ Fastest
+    </button>
+  </div>
+</div>
 
                 {list.length > 0 ? (
-                  list.map((flight) => (
-                    <FlightCard flight={flight} key={flight.id} />
-                  ))
+list.map((flight) => (
+  <FlightCard
+    flight={flight}
+    key={flight.id}
+    isCheapest={flight.id === cheapestFlightId}
+  />
+))
                 ) : (
                   <p className="result-count">
                     No flights match your selected filters. Try resetting your filters.

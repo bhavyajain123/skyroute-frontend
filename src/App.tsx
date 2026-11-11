@@ -28,6 +28,7 @@ import CompareFlights from "./pages/CompareFlights";
 import SmartBudget from "./pages/SmartBudget";
 import ManageReviews from './admin/ManageReviews.tsx';
 import SeatSelection from './pages/SeatSelection';
+import CheckIn from './pages/CheckIn';
 export default function App() {
   return (
     <AuthProvider>
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="/compare-flights" element={<CompareFlights />} />
         <Route path="/smart-budget" element={<SmartBudget />} />
         <Route path="/admin/reviews" element={<ManageReviews />} />
+        <Route path="/check-in/:bookingId" element={<CheckIn />} />
         <Route path="*" element={<Home />} />
        
       </Routes>

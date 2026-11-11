@@ -771,3 +771,134 @@ file-edit input {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* Professional Boarding Pass Information */
+
+.boarding-pass {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 30px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  box-shadow: 0 12px 35px rgba(15, 35, 65, 0.08);
+}
+
+.boarding-pass-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.travel-information {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.travel-information h3 {
+  color: #102b4e;
+  margin-bottom: 18px;
+  font-size: 21px;
+}
+
+.travel-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.travel-info-card {
+  padding: 17px;
+  border: 1px solid #e1e9f2;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.travel-info-card h4 {
+  margin: 0 0 12px;
+  color: #123456;
+  font-size: 14px;
+}
+
+.travel-info-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #52647a;
+  margin: 5px 0;
+}
+
+.travel-info-card small {
+  display: block;
+  margin-top: 8px;
+  color: #1684d8;
+  line-height: 1.5;
+}
+
+.travel-notice {
+  margin-top: 18px;
+  padding: 16px;
+  background: #eff6ff;
+  border-left: 4px solid #168eea;
+  border-radius: 8px;
+}
+
+.travel-notice strong {
+  color: #124477;
+}
+
+.travel-notice p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #43566d;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .boarding-pass {
+    padding: 18px;
+  }
+
+  .boarding-pass-details,
+  .travel-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Clean PDF / Print layout */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .boarding-pass,
+  .boarding-pass * {
+    visibility: visible;
+  }
+
+  .boarding-pass {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px;
+    box-shadow: none;
+    border: none;
+  }
+
+  .boarding-pass button {
+    display: none !important;
+  }
+
+  .travel-info-card {
+    break-inside: avoid;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}

@@ -111,4 +111,27 @@ export async function cancelBooking(
 
   return result.data;
 }
+export async function getCheckInEligibility(
+  bookingId: string
+) {
+  const result = await bookingRequest(
+    `/checkin/${encodeURIComponent(bookingId)}/eligibility`
+  );
 
+  return result.data;
+}
+
+export async function checkInPassenger(
+  bookingId: string,
+  passengerId: string
+) {
+  const result = await bookingRequest(
+    `/checkin/${encodeURIComponent(bookingId)}`,
+    {
+      method: "POST",
+      body: JSON.stringify({ passengerId }),
+    }
+  );
+
+  return result.data;
+}

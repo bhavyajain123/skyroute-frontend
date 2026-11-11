@@ -8,16 +8,32 @@ import {
   ShieldCheck,
   Utensils,
   Armchair,
+  TrendingDown,
 } from 'lucide-react';
 import type { Flight } from '../types';
 import { money } from '../utils/format';
 
-export default function FlightCard({ flight }: { flight: Flight }) {
+interface FlightCardProps {
+  flight: Flight;
+  isCheapest?: boolean;
+}
+
+export default function FlightCard({
+  flight,
+  isCheapest = false,
+}: FlightCardProps) {
   const baggage = flight.baggage;
   const farePolicy = flight.farePolicy;
 
   return (
-    <article className="flight-card">
+    <article className={`flight-card ${isCheapest ? 'cheapest-flight' : ''}`}>
+      {isCheapest && (
+        <div className="cheapest-badge">
+          <TrendingDown size={14} />
+          CHEAPEST FLIGHT
+        </div>
+      )}
+
       <div className="flight-main">
         <div className="airline-name">
           <i>{flight.airline[0]}</i>

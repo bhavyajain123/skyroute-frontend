@@ -207,3 +207,236 @@
   color: #168ce0;
   font-size: 14px;
 }
+
+/* Dynamic Flight Availability Calendar */
+
+.calendar-field {
+  position: relative;
+  min-width: 0;
+}
+
+.calendar-trigger {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #172033;
+  cursor: pointer;
+  font: inherit;
+}
+
+.calendar-trigger:hover {
+  border-color: #2563eb;
+}
+
+.availability-calendar {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 1000;
+  width: 340px;
+  max-width: min(90vw, 340px);
+  padding: 15px;
+  border: 1px solid #e1e7f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.16);
+  color: #172033;
+}
+
+.availability-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.availability-header strong {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+}
+
+.availability-header button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #172033;
+  cursor: pointer;
+}
+
+.availability-header button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.availability-header .calendar-close {
+  background: transparent;
+}
+
+.availability-route {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #f5f8ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.availability-route span {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.availability-weekdays,
+.availability-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.availability-weekdays {
+  margin-bottom: 7px;
+}
+
+.availability-weekdays span {
+  padding: 5px 0;
+  color: #64748b;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.availability-day,
+.availability-empty {
+  min-width: 0;
+  min-height: 57px;
+}
+
+.availability-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px 1px;
+  border: 1px solid #e5eaf1;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.availability-day strong {
+  font-size: 13px;
+}
+
+.availability-day small {
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.availability-day.available {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+  cursor: pointer;
+}
+
+.availability-day.available:hover {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.availability-day.selected {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.availability-day:disabled {
+  opacity: 0.75;
+}
+
+.calendar-message,
+.calendar-error {
+  padding: 13px 5px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.calendar-error {
+  color: #dc2626;
+}
+
+.calendar-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.calendar-loader {
+  animation: calendar-spin 1s linear infinite;
+}
+
+@keyframes calendar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.availability-legend {
+  display: flex;
+  gap: 16px;
+  padding-top: 12px;
+  margin-top: 10px;
+  border-top: 1px solid #e5eaf1;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.availability-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.legend-dot.green {
+  background: #16a34a;
+}
+
+.legend-dot.grey {
+  background: #94a3b8;
+}
+
+@media (max-width: 600px) {
+  .availability-calendar {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

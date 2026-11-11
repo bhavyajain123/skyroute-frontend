@@ -107,9 +107,18 @@ setAll(bookings);
 
           <b>{money(b.totalAmount || 0)}</b>
 
-          <Link to={`/booking/${b.bookingReference}`}>
-            Details <ArrowRight />
-          </Link>
+<div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+  <Link to={`/booking/${b.bookingReference}`}>
+    Details <ArrowRight size={16} />
+  </Link>
+
+  <Link
+    to={`/check-in/${b._id}`}
+    className="button"
+  >
+    Check In <ArrowRight size={16} />
+  </Link>
+</div>
         </article>
       );
     })

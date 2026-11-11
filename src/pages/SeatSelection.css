@@ -255,3 +255,80 @@
     padding: 12px;
   }
 }
+
+/* Smart Flight Sorting Bar */
+
+.flight-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.flight-results-info {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.flight-results-info b {
+  color: #172033;
+  font-weight: 700;
+}
+
+.smart-sort-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 5px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.smart-sort-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.smart-sort-bar button:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.smart-sort-bar button.active {
+  background: #eaf4ff;
+  color: #087bd5;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 650px) {
+  .flight-results-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .smart-sort-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .smart-sort-bar button {
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+}
