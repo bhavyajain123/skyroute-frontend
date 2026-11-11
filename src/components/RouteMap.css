@@ -1,0 +1,49 @@
+.route-map {
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #e8f5fc, #d9eefa);
+  margin: 22px 0;
+}
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#fff9 1px, transparent 1px), linear-gradient(90deg, #fff9 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.route-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map-pin {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #147dbb;
+  font-size: 10px;
+  font-weight: 700;
+}
+.map-pin svg {
+  width: 17px;
+}
+.pin-a {
+  left: 13%;
+  top: 56%;
+}
+.pin-b {
+  right: 12%;
+  top: 40%;
+}
+.map-plane {
+  position: absolute;
+  left: 51%;
+  top: 29%;
+  color: #1689d9;
+  transform: rotate(20deg);
+}

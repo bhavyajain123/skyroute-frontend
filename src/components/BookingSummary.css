@@ -1,0 +1,68 @@
+.summary {
+  background: white;
+  border: 1px solid #e6edf3;
+  border-radius: 13px;
+  padding: 19px;
+}
+.summary h3 {
+  font-size: 16px;
+  margin: 0 0 17px;
+}
+.summary-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f6f9fc;
+  padding: 14px 10px;
+  border-radius: 9px;
+  color: #1689d9;
+  margin-bottom: 15px;
+}
+.summary-route div {
+  display: grid;
+  gap: 4px;
+}
+.summary-route div:last-child {
+  text-align: right;
+}
+.summary-route small {
+  font-size: 9px;
+  color: #8290a2;
+}
+.summary-route b {
+  font: 800 20px Manrope;
+  color: #102a45;
+}
+.summary-route span {
+  font-size: 10px;
+  color: #53657a;
+}
+.summary > p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #7b899a;
+}
+.summary > p b {
+  color: #263c54;
+}
+.summary-total {
+  border-top: 1px solid #e9eef3;
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.summary-total b {
+  font: 800 20px Manrope;
+  color: #1689d9;
+}
+.secure {
+  border-top: 1px solid #edf1f5;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #168653;
+  font-size: 10px;
+}

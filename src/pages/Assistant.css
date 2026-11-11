@@ -1,0 +1,419 @@
+.assistant-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 42px 25px 70px;
+}
+.assistant-intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.assistant-intro .eyebrow {
+  justify-content: center;
+}
+.assistant-intro h1 {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+}
+.assistant-intro p {
+  color: #8290a2;
+  font-size: 12px;
+}
+.assistant-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 15px;
+  max-width: 950px;
+  margin: auto;
+}
+.assistant-sidebar,
+.assistant-chat {
+  background: white;
+  border: 1px solid #e6edf3;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.assistant-sidebar {
+  padding: 17px;
+}
+.assistant-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf1f5;
+  color: #1689d9;
+}
+.assistant-profile b {
+  font-size: 11px;
+  color: #243c55;
+}
+.assistant-profile small {
+  font-size: 9px;
+  color: #8794a5;
+}
+.assistant-sidebar h4 {
+  font-size: 9px;
+  color: #94a0ae;
+  letter-spacing: 0.13em;
+  margin: 20px 0 12px;
+}
+.assistant-sidebar > button {
+  width: 100%;
+  border: 0;
+  background: #f6f9fc;
+  border-radius: 7px;
+  padding: 11px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  color: #53677c;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+.assistant-sidebar > button svg {
+  width: 15px;
+  color: #1689d9;
+}
+.assistant-sidebar > p {
+  font-size: 9px;
+  color: #98a3b0;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+.assistant-chat {
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+.assistant-chat header {
+  height: 52px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.assistant-chat header button {
+  border: 0;
+  background: none;
+  color: #1689d9;
+  font-size: 10px;
+}
+.conversation {
+  flex: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 420px;
+  overflow: auto;
+}
+.conversation p {
+  max-width: 80%;
+  background: #f5f8fb;
+  border-radius: 4px 11px 11px 11px;
+  padding: 11px 13px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #53667b;
+  margin: 0;
+}
+.conversation p.user {
+  align-self: flex-end;
+  background: #1689d9;
+  color: white;
+  border-radius: 11px 4px 11px 11px;
+}
+.assistant-chat form {
+  margin: 0 13px 9px;
+  border: 1px solid #e3eaf0;
+  border-radius: 9px;
+  height: 45px;
+  display: flex;
+  padding: 4px;
+  gap: 6px;
+}
+.assistant-chat form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0 8px;
+  font-size: 10px;
+}
+.assistant-chat form button {
+  width: 35px;
+  border: 0;
+  border-radius: 7px;
+  background: #1689d9;
+  color: white;
+}
+.assistant-chat > small {
+  text-align: center;
+  color: #9aa5b1;
+  font-size: 8px;
+  padding-bottom: 10px;
+}
+@media (max-width: 700px) {
+  .assistant-layout {
+    grid-template-columns: 1fr;
+  }
+  .assistant-sidebar {
+    order: 2;
+  }
+  .assistant-sidebar > button {
+    width: 48%;
+    display: inline-flex;
+    margin-right: 1%;
+  }
+}
+.ai-loading-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  animation: sky-spin 1s linear infinite;
+}
+
+@keyframes sky-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.assistant-chat form button:disabled,
+.assistant-sidebar button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* AI Flight Results */
+
+.message-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-flight-results {
+  width: min(100%, 580px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.ai-flight-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #172b45;
+  font-size: 14px;
+}
+
+.ai-flight-results-heading strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-flight-results-heading svg {
+  color: #1689df;
+}
+
+.ai-flight-results-heading span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.ai-flight-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px;
+  background: #ffffff;
+  border: 1px solid #e2eaf2;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(30, 65, 100, 0.045);
+}
+
+.ai-flight-top,
+.ai-flight-airline,
+.ai-flight-bottom,
+.ai-flight-seats {
+  display: flex;
+  align-items: center;
+}
+
+.ai-flight-top,
+.ai-flight-bottom {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ai-flight-airline {
+  gap: 10px;
+}
+
+.ai-flight-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #edf7ff;
+  color: #1689df;
+}
+
+.ai-flight-airline div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ai-flight-airline strong {
+  color: #172b45;
+  font-size: 13px;
+}
+
+.ai-flight-airline span,
+.ai-flight-location span {
+  color: #8190a3;
+  font-size: 11px;
+}
+
+.ai-flight-status {
+  padding: 5px 9px;
+  color: #16804b;
+  background: #e9f8ef;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ai-flight-route {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 0;
+}
+
+.ai-flight-location {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ai-flight-location strong {
+  color: #172b45;
+  font-size: 20px;
+}
+
+.ai-flight-location b {
+  color: #53657a;
+  font-size: 13px;
+}
+
+.ai-flight-destination {
+  text-align: right;
+}
+
+.ai-flight-duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #8190a3;
+  font-size: 10px;
+}
+
+.ai-flight-line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #1689df;
+}
+
+.ai-flight-line span {
+  flex: 1;
+  height: 1px;
+  background: #c8d8e8;
+}
+
+.ai-flight-duration small {
+  font-size: 10px;
+}
+
+.ai-flight-bottom {
+  padding-top: 13px;
+  border-top: 1px solid #edf1f5;
+}
+
+.ai-flight-price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ai-flight-price strong {
+  color: #16804b;
+  font-size: 19px;
+}
+
+.ai-flight-price span {
+  color: #8190a3;
+  font-size: 10px;
+}
+
+.ai-flight-seats {
+  gap: 6px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.ai-flight-seats svg {
+  color: #1689df;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .ai-flight-card {
+    padding: 13px;
+  }
+
+  .ai-flight-route {
+    gap: 5px;
+  }
+
+  .ai-flight-location strong {
+    font-size: 16px;
+  }
+
+  .ai-flight-location b {
+    font-size: 11px;
+  }
+
+  .ai-flight-seats {
+    font-size: 10px;
+  }
+}
+.ai-flight-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.ai-flight-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 10px 18px;
+  cursor: pointer;
+}

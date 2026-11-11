@@ -1,0 +1,257 @@
+
+.seat-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.seat-panel {
+  margin-top: 28px;
+}
+
+.seat-flight-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.seat-flight-info h3 {
+  margin: 0 0 6px;
+}
+
+.seat-flight-info p {
+  margin: 0;
+  color: #64748b;
+}
+
+.seat-availability {
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 28px 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.seat-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seat-dot {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+.available-dot {
+  background: #fff;
+  border: 1px solid #94a3b8;
+}
+
+.selected-dot {
+  background: #2563eb;
+}
+
+.unavailable-dot {
+  background: #cbd5e1;
+}
+
+.aircraft-label {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0 24px;
+}
+
+.cockpit {
+  width: 220px;
+  padding: 12px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 50% 50% 10px 10px;
+}
+
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 20px 10px;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 42px) 48px repeat(3, 42px);
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  width: max-content;
+}
+
+.seat-aisle {
+  width: 48px;
+  height: 35px;
+  border-left: 1px dashed #cbd5e1;
+  border-right: 1px dashed #cbd5e1;
+}
+
+.seat {
+  height: 42px;
+  border-radius: 9px 9px 5px 5px;
+  border: 1px solid #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.seat-available {
+  background: #fff;
+  color: #334155;
+}
+
+.seat-available:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-2px);
+}
+
+.seat-selected {
+  background: #2563eb !important;
+  color: #fff !important;
+  border-color: #2563eb !important;
+}
+
+.seat-unavailable {
+  background: #cbd5e1;
+  color: #64748b;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.seat-window {
+  border-bottom: 3px solid #0ea5e9;
+}
+
+.seat-middle {
+  border-bottom: 3px solid #94a3b8;
+}
+
+.seat-aisle-position {
+  border-bottom: 3px solid #16a34a;
+}
+
+.seat-selection-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  margin-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.seat-selection-info strong {
+  color: #2563eb;
+}
+
+.seat-error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.seat-success {
+  color: #15803d;
+  font-size: 14px;
+}
+
+.seat-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+}
+
+.seat-note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+@media (max-width: 480px) {
+  .seat-row {
+    grid-template-columns: repeat(3, 35px) 28px repeat(3, 35px);
+    gap: 6px;
+  }
+
+  .seat-aisle {
+    width: 28px;
+  }
+
+  .seat {
+    height: 36px;
+    font-size: 10px;
+  }
+
+  .seat-legend {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+.seat-selection-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.seat-selection-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selected-seat-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.selected-seat-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.selected-seat-details span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.selected-seat-details strong {
+  color: #172b45;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .selected-seat-details {
+    gap: 14px;
+    padding: 12px;
+  }
+}

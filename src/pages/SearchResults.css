@@ -1,0 +1,17 @@
+.results-layout {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  gap: 18px;
+}
+.result-count {
+  font-size: 11px;
+  color: #8290a2;
+}
+.result-count b {
+  color: #20364e;
+}
+@media (max-width: 740px) {
+  .results-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,293 @@
+
+.reviews-page {
+  min-height: 75vh;
+  background: #f5f7fb;
+  padding-bottom: 60px;
+  color: #172033;
+}
+
+.reviews-hero {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #102a56, #2456a6);
+  color: white;
+}
+
+.reviews-eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #b9d4ff;
+}
+
+.reviews-hero h1 {
+  font-size: 38px;
+  margin: 14px 0;
+}
+
+.reviews-hero p {
+  color: #e0eaff;
+  max-width: 600px;
+  margin: auto;
+}
+
+.reviews-container {
+  max-width: 900px;
+  margin: -20px auto 0;
+  padding: 25px;
+  background: white;
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+
+.reviews-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e8edf5;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.reviews-tabs button {
+  border: none;
+  background: #f0f3f8;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #42516a;
+}
+
+.reviews-tabs button.selected {
+  background: #174a94;
+  color: white;
+}
+
+.review-form-card h2,
+.review-list h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+.review-field {
+  margin-bottom: 22px;
+}
+
+.review-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.review-field input,
+.review-field select,
+.review-field textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.review-field input:focus,
+.review-field select:focus,
+.review-field textarea:focus {
+  border-color: #2863b4;
+}
+
+.review-field small {
+  display: block;
+  margin-top: 7px;
+  color: #748198;
+}
+
+.review-stars {
+  display: flex;
+  gap: 5px;
+}
+
+.star {
+  background: transparent;
+  border: none;
+  color: #d3d9e3;
+  font-size: 27px;
+  padding: 0;
+}
+
+.star.active {
+  color: #f5ad27;
+}
+
+.star:disabled {
+  cursor: default;
+}
+
+.star:not(:disabled) {
+  cursor: pointer;
+}
+
+.category-rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.review-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.review-submit,
+.review-edit,
+.review-delete,
+.review-cancel {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.review-submit {
+  background: #174a94;
+  color: white;
+}
+
+.review-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.review-edit {
+  background: #e8f0ff;
+  color: #174a94;
+}
+
+.review-delete,
+.review-cancel {
+  background: #fff0f0;
+  color: #c03939;
+}
+
+.review-card {
+  padding: 22px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  margin-bottom: 16px;
+}
+
+.review-card h3 {
+  margin: 13px 0 8px;
+}
+
+.review-card p {
+  color: #56647a;
+  line-height: 1.6;
+}
+
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.approval {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.approval.approved {
+  background: #e3f8eb;
+  color: #21834a;
+}
+
+.approval.pending {
+  background: #fff4dc;
+  color: #a66b00;
+}
+
+.review-empty,
+.reviews-loading {
+  padding: 35px;
+  text-align: center;
+  color: #778398;
+}
+
+.review-message {
+  padding: 13px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+}
+
+.review-message.success {
+  background: #e7f8ed;
+  color: #207b40;
+}
+
+.review-message.error {
+  background: #fff0f0;
+  color: #bd3434;
+}
+
+@media (max-width: 600px) {
+  .reviews-hero h1 {
+    font-size: 29px;
+  }
+
+  .reviews-container {
+    margin: -15px 12px 0;
+    padding: 17px;
+  }
+
+  .category-rating {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.review-rejection-notice {
+  background: #fff3f2;
+  border: 1px solid #ffd5d1;
+  border-left: 4px solid #d94b43;
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+
+.review-rejection-notice strong {
+  display: block;
+  color: #b8322a;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.review-rejection-notice p {
+  color: #68413e;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.review-rejection-notice small {
+  color: #92615d;
+  font-size: 11px;
+}
+
+.approval.rejected {
+  background: #fff0ef;
+  color: #c0392b;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
