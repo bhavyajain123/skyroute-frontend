@@ -5,13 +5,14 @@ import {
   updateProfile,
   
   getIdToken,
+  sendEmailVerification,
   signOut,
 
 } from "firebase/auth";
 
 import { auth } from "../config/firebase";
 
-const API_URL = (
+export const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000/api"
 ).replace(/\/+$/, "");
 
@@ -34,7 +35,7 @@ interface AuthResponse {
   };
 }
 
-async function firebaseBackendLogin(idToken: string) {
+export async function firebaseBackendLogin(idToken: string) {
   const response = await fetch(`${API_URL}/auth/firebase`, {
     method: "POST",
     headers: {
@@ -91,6 +92,8 @@ export async function registerUser(
   await updateProfile(credential.user, {
     displayName: `${firstName.trim()} ${lastName.trim()}`,
   });
+
+  await sendEmailVerification(credential.user).catch(() => {});
 }
 
 export async function logoutUser(): Promise<void> {
