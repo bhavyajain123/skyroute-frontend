@@ -13,7 +13,7 @@
     linear-gradient(#fff9 1px, transparent 1px), linear-gradient(90deg, #fff9 1px, transparent 1px);
   background-size: 32px 32px;
 }
-.route-map svg {
+.route-map > svg:not(.map-plane) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -41,6 +41,8 @@
   top: 40%;
 }
 .map-plane {
+  width: 34px;
+  height: 34px;
   position: absolute;
   left: 51%;
   top: 29%;

@@ -55,7 +55,7 @@ export interface AIFlightSearchResponse {
   success: boolean;
   message: string;
   data: {
-    status: "success" | "needs_clarification";
+    status: "success" | "needs_clarification" | "chat";
     message: string;
     missingFields?: string[];
     searchFilters?: Record<string, unknown>;
@@ -106,15 +106,26 @@ export interface AICompareFlightsResponse {
   };
 }
 
+export interface AssistantTurn {
+  role: "user" | "assistant";
+  text: string;
+}
+
 export const searchFlightsWithAI = async (
-  message: string
+  message: string,
+  history: AssistantTurn[] = []
 ): Promise<AIFlightSearchResponse> => {
   const response = await fetch(`${API_URL}/ai/flight-search`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({
+      message,
+      history: history
+        .slice(-8)
+        .map(({ role, text }) => ({ role, text: text.slice(0, 2000) })),
+    }),
   });
 
   const result = await response.json();
@@ -129,22 +140,32 @@ export const searchFlightsWithAI = async (
 };
 
 export const getTravelAnswer = async (
-  message: string
+  message: string,
+  history: AssistantTurn[] = []
 ): Promise<string> => {
-  const result = await searchFlightsWithAI(message);
+  const { data } = await searchFlightsWithAI(message, history);
+  const flights = data.data?.flights ?? [];
 
-  if (result.data.status === "needs_clarification") {
-    return result.data.message;
-  }
+  if (flights.length === 0) return data.message;
 
-  const flights = result.data.data?.flights ?? [];
-  const total = result.data.data?.pagination?.total ?? flights.length;
+  const list = flights.slice(0, 3).map((flight) => {
+    const airline =
+      typeof flight.airline === "string" ? flight.airline : flight.airline?.name;
+    const time = flight.departure?.time
+      ? new Date(flight.departure.time).toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: "Asia/Kolkata",
+        })
+      : "";
+    const price = flight.cabinClasses?.[0]?.price;
 
-  if (flights.length === 0) {
-    return "I couldn't find flights for your selected route and date. Try different dates or filters.";
-  }
+    return `• ${airline ?? "Airline"} ${flight.flightNumber ?? ""} ${time}${
+      price ? ` · from ₹${price.toLocaleString("en-IN")}` : ""
+    }`;
+  });
 
-  return `I found ${total} flight(s) for your journey. You can now explore the available flight options.`;
+  return [data.message, ...list].join("\n");
 };
 
 export const compareFlightsWithAI = async (

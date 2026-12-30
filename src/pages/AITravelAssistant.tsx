@@ -315,7 +315,10 @@ export default function AITravelAssistant() {
     setLoading(true);
 
     try {
-      const result = await searchFlightsWithAI(message);
+      const result = await searchFlightsWithAI(
+        message,
+        msgs.slice(1).map(({ role, text }) => ({ role, text }))
+      );
 
       const flights =
         result.data.status === 'success'
@@ -431,7 +434,7 @@ export default function AITravelAssistant() {
             <div className="conversation" aria-live="polite">
               {msgs.map((message, index) => (
                 <div className="message-group" key={index}>
-                  <p className={message.role}>
+                  <p className={message.role} style={{ whiteSpace: 'pre-line' }}>
                     {message.text}
                   </p>
 

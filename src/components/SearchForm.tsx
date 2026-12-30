@@ -17,6 +17,7 @@ import {
 } from 'react-router-dom';
 import { airports } from '../data';
 import AirportAutocomplete from './AirportAutocomplete';
+import { getAirportByIataCode } from '../services/airportService';
 
 interface AvailableDate {
   date: string;
@@ -45,6 +46,17 @@ function getToday() {
   return `${year}-${month}-${day}`;
 }
 
+function getTomorrow() {
+  const day = new Date();
+  day.setDate(day.getDate() + 1);
+
+  return [
+    day.getFullYear(),
+    String(day.getMonth() + 1).padStart(2, '0'),
+    String(day.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+
 function formatMonth(month: string) {
   const [year, monthNumber] = month.split('-').map(Number);
 
@@ -62,7 +74,7 @@ export default function SearchForm() {
 
   const [from, setFrom] = useState(airports[0]);
   const [to, setTo] = useState(airports[1]);
-  const [date, setDate] = useState('2026-11-20');
+  const [date, setDate] = useState(getTomorrow);
   const [round, setRound] = useState(false);
   const [count, setCount] = useState(1);
 
@@ -75,6 +87,13 @@ export default function SearchForm() {
   const nav = useNavigate();
 
   useEffect(() => {
+    const loadAirport = (code: string, apply: typeof setFrom) =>
+      getAirportByIataCode(code)
+        .then((airport) =>
+          apply({ code: airport.iataCode, city: airport.city, name: airport.name })
+        )
+        .catch(() => {});
+
     const originCode =
       searchParams.get('from') || searchParams.get('origin');
 
@@ -91,6 +110,7 @@ export default function SearchForm() {
       );
 
       if (selectedOrigin) setFrom(selectedOrigin);
+      else loadAirport(originCode, setFrom);
     }
 
     if (destinationCode) {
@@ -100,6 +120,7 @@ export default function SearchForm() {
       );
 
       if (selectedDestination) setTo(selectedDestination);
+      else loadAirport(destinationCode, setTo);
     }
 
     if (departureDate) {
