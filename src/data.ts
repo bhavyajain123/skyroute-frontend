@@ -4,7 +4,7 @@ export const airports: Airport[] = [
   { code: 'BOM', city: 'Mumbai', name: 'Chhatrapati Shivaji Maharaj International' },
   { code: 'BLR', city: 'Bengaluru', name: 'Kempegowda International' },
   { code: 'HYD', city: 'Hyderabad', name: 'Rajiv Gandhi International' },
-  { code: 'GOI', city: 'Goa', name: 'Manohar International' },
+  { code: 'GOX', city: 'Goa', name: 'Manohar International' },
   { code: 'DXB', city: 'Dubai', name: 'Dubai International' },
   { code: 'SIN', city: 'Singapore', name: 'Changi Airport' },
 ];

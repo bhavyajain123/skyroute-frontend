@@ -52,10 +52,14 @@ function getTimeInMinutes(value: string): number {
     return date.getHours() * 60 + date.getMinutes();
   }
 
-  const match = value.match(/(\d{1,2}):(\d{2})/);
+  const match = value.match(/(\d{1,2}):(\d{2})\s*([ap]m)?/i);
 
   if (match) {
-    return Number(match[1]) * 60 + Number(match[2]);
+    const half = match[3]?.toLowerCase();
+    let hour = Number(match[1]);
+    if (half) hour = (hour % 12) + (half === 'pm' ? 12 : 0);
+
+    return hour * 60 + Number(match[2]);
   }
 
   return 0;

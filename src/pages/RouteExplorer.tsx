@@ -118,7 +118,7 @@ export default function RouteExplorer() {
           filteredRoutes.map((route, index) => (
             <Link
               className="route-row"
-              to={`/flights?origin=${route.departureAirport.iataCode}&destination=${route.arrivalAirport.iataCode}`}
+              to={`/search?from=${route.departureAirport.iataCode}&to=${route.arrivalAirport.iataCode}`}
               key={`${route.departureAirport._id}-${route.arrivalAirport._id}-${index}`}
             >
               <b>{route.departureAirport.iataCode}</b>

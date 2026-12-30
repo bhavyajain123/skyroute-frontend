@@ -189,7 +189,7 @@ export default function Home() {
           </div>
           <div className="popular-grid">
             {flights.slice(0, 3).map((f) => (
-              <Link className="popular-card" to={`/flight/${f.id}`} key={f.id}>
+              <Link className="popular-card" to={`/search?from=${f.from.code}&to=${f.to.code}`} key={f.id}>
                 <div className="popular-top">
                   <i>
                     <Plane />
